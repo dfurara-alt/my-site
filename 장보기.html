@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장보기 목록</title>
+<style>
+  :root {
+    --bg: #eaf7ef;
+    --card: #ffffff;
+    --green: #2e9e5b;
+    --green-dark: #23804a;
+    --green-soft: #d4f0de;
+    --text: #1f3a2b;
+    --muted: #7a9486;
+    --line: #e3eee7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+  h1 { margin: 0; font-size: 26px; }
+  .date { color: var(--muted); font-size: 14px; }
+
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: 0 4px 14px rgba(46, 158, 91, 0.10);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+
+  .remain {
+    background: var(--green); color: #fff; border-radius: 18px;
+    padding: 14px 18px; margin-bottom: 14px;
+    font-size: 18px; font-weight: 700; text-align: center;
+    box-shadow: 0 4px 14px rgba(46, 158, 91, 0.25);
+  }
+  .remain b { font-size: 26px; margin: 0 2px; }
+  .remain.all-done { background: var(--green-soft); color: var(--green-dark); box-shadow: none; }
+  .totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+  .totals .label { font-size: 13px; color: var(--muted); }
+  .totals .value { font-size: 18px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .totals .bought .value { color: var(--green); }
+
+  form.add { display: flex; flex-wrap: wrap; gap: 8px; }
+  form.add select, form.add input {
+    font: inherit; font-size: 15px;
+    border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 10px 12px; background: #fbfefc; color: var(--text);
+    outline: none;
+  }
+  form.add select:focus, form.add input:focus { border-color: var(--green); }
+  form.add select { flex: 1 1 130px; }
+  form.add .name { flex: 2 1 160px; }
+  form.add .price { flex: 1 1 100px; min-width: 0; }
+  button {
+    font: inherit; cursor: pointer; border: none; border-radius: 12px;
+  }
+  .btn-add {
+    flex: 0 0 auto; background: var(--green); color: #fff;
+    padding: 10px 18px; font-weight: 700; font-size: 15px;
+  }
+  .btn-add:hover { background: var(--green-dark); }
+
+  .section h2 {
+    margin: 0 0 8px; font-size: 17px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .section h2 .count {
+    font-size: 13px; font-weight: 600; color: var(--green);
+    background: var(--green-soft); padding: 3px 10px; border-radius: 99px;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 2px; border-top: 1px solid var(--line);
+  }
+  li:first-child { border-top: none; }
+  li label { flex: 1; display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; }
+  li input[type=checkbox] {
+    appearance: none; -webkit-appearance: none;
+    width: 22px; height: 22px; flex: 0 0 22px;
+    border: 2px solid var(--green); border-radius: 7px;
+    cursor: pointer; position: relative; margin: 0;
+  }
+  li input[type=checkbox]:checked { background: var(--green); }
+  li input[type=checkbox]:checked::after {
+    content: ""; position: absolute; left: 6px; top: 2px;
+    width: 6px; height: 11px; border: solid #fff;
+    border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+  }
+  .item-name { font-size: 16px; overflow-wrap: anywhere; }
+  .item-price { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  li.done .item-name { text-decoration: line-through; color: var(--muted); }
+  li.done .item-price { text-decoration: line-through; opacity: .6; }
+  .btn-del {
+    background: none; color: #b7c8be; font-size: 18px; padding: 2px 6px; line-height: 1;
+  }
+  .btn-del:hover { color: #e06666; }
+
+  .empty { text-align: center; color: var(--muted); padding: 28px 10px; }
+
+  .btn-reset {
+    display: block; width: 100%;
+    background: var(--card); color: var(--green); border: 2px solid var(--green);
+    padding: 12px; font-weight: 700; font-size: 15px; margin-top: 6px;
+  }
+  .btn-reset:hover { background: var(--green-soft); }
+  .btn-clear {
+    display: block; width: 100%;
+    background: var(--green); color: #fff;
+    padding: 12px; font-weight: 700; font-size: 15px; margin-top: 6px;
+  }
+  .btn-clear:hover { background: var(--green-dark); }
+  .btn-clear:disabled, .btn-reset:disabled { opacity: .4; cursor: default; }
+
+  /* 폰 화면: 글자와 체크 칸을 크게 */
+  @media (max-width: 600px) {
+    body { padding: 18px 12px 40px; }
+    h1 { font-size: 30px; }
+    .date { font-size: 16px; }
+    .totals .label { font-size: 15px; }
+    .totals .value { font-size: 21px; }
+    form.add select, form.add input { font-size: 18px; padding: 13px 14px; }
+    .btn-add { font-size: 18px; padding: 13px 22px; }
+    .section h2 { font-size: 21px; }
+    .section h2 .count { font-size: 15px; }
+    li { padding: 14px 2px; gap: 14px; }
+    li label { gap: 16px; }
+    li input[type=checkbox] { width: 32px; height: 32px; flex-basis: 32px; border-width: 2.5px; border-radius: 9px; }
+    li input[type=checkbox]:checked::after { left: 9px; top: 3px; width: 9px; height: 16px; border-width: 0 3.5px 3.5px 0; }
+    .item-name { font-size: 20px; }
+    .item-price { font-size: 17px; }
+    .btn-del { font-size: 24px; padding: 6px 8px; }
+    .btn-clear, .btn-reset { font-size: 18px; padding: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🥬 장보기 목록</h1>
+    <span class="date" id="today"></span>
+  </header>
+
+  <div class="remain" id="remain"></div>
+
+  <div class="card totals">
+    <div><div class="label">전체 예상</div><div class="value" id="sumAll">0원</div></div>
+    <div class="bought"><div class="label">산 것</div><div class="value" id="sumBought">0원</div></div>
+    <div><div class="label">남은 것</div><div class="value" id="sumLeft">0원</div></div>
+  </div>
+
+  <form class="card add" id="addForm">
+    <select id="catInput" aria-label="칸막이"></select>
+    <input class="name" id="nameInput" type="text" placeholder="물건 이름" aria-label="물건 이름" required>
+    <input class="price" id="priceInput" type="number" min="0" step="10" placeholder="가격(선택)" aria-label="가격">
+    <button class="btn-add" type="submit">추가</button>
+  </form>
+
+  <div id="sections"></div>
+
+  <button class="btn-clear" id="clearBtn" type="button">🧹 산 것 모두 지우기</button>
+  <button class="btn-reset" id="resetBtn" type="button">🔄 체크 모두 풀기</button>
+</div>
+
+<script>
+  const STORAGE_KEY = "jangbogi-list-v1";
+  const CATEGORIES = [
+    { id: "veg",   label: "🥬 채소·과일" },
+    { id: "meat",  label: "🥩 육류·생선" },
+    { id: "dairy", label: "🥛 유제품·계란" },
+    { id: "snack", label: "🍞 빵·간식" },
+    { id: "home",  label: "🧴 생활용품" },
+    { id: "etc",   label: "📦 기타" },
+  ];
+  const SAMPLE = [
+    { cat: "veg",   name: "사과", price: 8000 },
+    { cat: "veg",   name: "대파", price: 2500 },
+    { cat: "meat",  name: "돼지고기 앞다리살", price: 12000 },
+    { cat: "dairy", name: "우유", price: 2900 },
+    { cat: "dairy", name: "계란 30구", price: 7900 },
+    { cat: "home",  name: "휴지", price: null },
+  ];
+
+  let items = load();
+
+  function load() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    return SAMPLE.map((s, i) => ({ id: Date.now() + i, done: false, ...s }));
+  }
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+  }
+  const won = n => n.toLocaleString("ko-KR") + "원";
+
+  // 오늘 날짜
+  const d = new Date();
+  document.getElementById("today").textContent =
+    `${d.getMonth() + 1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
+
+  // 칸막이 선택지
+  const catInput = document.getElementById("catInput");
+  CATEGORIES.forEach(c => catInput.add(new Option(c.label, c.id)));
+
+  function render() {
+    const box = document.getElementById("sections");
+    box.innerHTML = "";
+
+    if (items.length === 0) {
+      box.innerHTML = '<div class="card empty">아직 적은 게 없어요.<br>위에서 살 물건을 추가해 보세요 🛒</div>';
+    }
+
+    CATEGORIES.forEach(cat => {
+      const list = items.filter(it => it.cat === cat.id);
+      if (list.length === 0) return;
+      const doneCount = list.filter(it => it.done).length;
+
+      const sec = document.createElement("div");
+      sec.className = "card section";
+      sec.innerHTML = `<h2><span>${cat.label}</span><span class="count">${list.length}개 중 ${doneCount}개</span></h2>`;
+      const ul = document.createElement("ul");
+
+      list.forEach(it => {
+        const li = document.createElement("li");
+        if (it.done) li.className = "done";
+
+        const label = document.createElement("label");
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = it.done;
+        cb.addEventListener("change", () => { it.done = cb.checked; save(); render(); });
+        const name = document.createElement("span");
+        name.className = "item-name";
+        name.textContent = it.name;
+        label.append(cb, name);
+
+        const price = document.createElement("span");
+        price.className = "item-price";
+        price.textContent = it.price != null ? won(it.price) : "";
+
+        const del = document.createElement("button");
+        del.className = "btn-del";
+        del.type = "button";
+        del.title = "삭제";
+        del.textContent = "✕";
+        del.addEventListener("click", () => {
+          items = items.filter(x => x.id !== it.id);
+          save(); render();
+        });
+
+        li.append(label, price, del);
+        ul.append(li);
+      });
+
+      sec.append(ul);
+      box.append(sec);
+    });
+
+    // 합계
+    const all = items.reduce((s, it) => s + (it.price || 0), 0);
+    const bought = items.filter(it => it.done).reduce((s, it) => s + (it.price || 0), 0);
+    document.getElementById("sumAll").textContent = won(all);
+    document.getElementById("sumBought").textContent = won(bought);
+    document.getElementById("sumLeft").textContent = won(all - bought);
+
+    const doneTotal = items.filter(it => it.done).length;
+    const left = items.length - doneTotal;
+    const remain = document.getElementById("remain");
+    remain.classList.toggle("all-done", left === 0);
+    remain.innerHTML = items.length === 0
+      ? "🛒 목록이 비어 있어요"
+      : left === 0
+        ? "🎉 다 샀어요!"
+        : `🛒 아직 안 산 것 <b>${left}</b>개 <span style="opacity:.8;font-weight:500">/ 전체 ${items.length}개</span>`;
+    const clearBtn = document.getElementById("clearBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    clearBtn.style.display = resetBtn.style.display = items.length ? "block" : "none";
+    clearBtn.textContent = doneTotal ? `🧹 산 것 모두 지우기 (${doneTotal}개)` : "🧹 산 것 모두 지우기";
+    clearBtn.disabled = resetBtn.disabled = doneTotal === 0;
+  }
+
+  document.getElementById("addForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const nameInput = document.getElementById("nameInput");
+    const priceInput = document.getElementById("priceInput");
+    const name = nameInput.value.trim();
+    if (!name) return;
+    const p = priceInput.value === "" ? null : Math.max(0, Math.round(Number(priceInput.value)));
+    items.push({ id: Date.now(), cat: catInput.value, name, price: p, done: false });
+    save(); render();
+    nameInput.value = "";
+    priceInput.value = "";
+    nameInput.focus();
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    const n = items.filter(it => it.done).length;
+    if (!n) return;
+    if (confirm(`산 것 ${n}개를 목록에서 지울까요? 지우면 되돌릴 수 없어요.`)) {
+      items = items.filter(it => !it.done);
+      save(); render();
+    }
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!items.some(it => it.done)) return;
+    if (confirm("체크한 것을 모두 풀까요? 목록은 그대로 남아요.")) {
+      items.forEach(it => it.done = false);
+      save(); render();
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>
