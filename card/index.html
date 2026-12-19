@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F0">
+<title>손가희 · 공공조달 관리사 | 온라인 명함</title>
+<meta name="description" content="손가희 · 공공조달 관리사 — 안 되는 이유 대신, 되는 구조를 짭니다.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="손가희 · 공공조달 관리사">
+<meta property="og:description" content="안 되는 이유 대신, 되는 구조를 짭니다.">
+<meta property="og:url" content="https://dfurara-alt.github.io/my-site/card/">
+<meta property="og:image" content="https://dfurara-alt.github.io/my-site/card/og-card.png">
+<meta property="og:image:width" content="1206">
+<meta property="og:image:height" content="1850">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="qr.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/MaruBuri/MaruBuri.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --ivory: #FAF7F0;
+    --ivory-deep: #F3EDE1;
+    --gold: #B39256;
+    --gold-soft: #D8C7A4;
+    --navy: #1C2A3A;
+    --blue: #1E5BB8;
+    --slate: #6E7682;
+    --gray: #8B8F96;
+    --kakao: #FEE500;
+    --radius: 22px;
+    font-family: "Maru Buri", "Noto Serif KR", "Nanum Myeongjo", Batang, serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--ivory);
+    color: var(--navy);
+    display: flex;
+    justify-content: center;
+    padding: max(18px, env(safe-area-inset-top)) 16px max(26px, env(safe-area-inset-bottom));
+  }
+  .wrap { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 14px; }
+
+  .card {
+    position: relative;
+    background: var(--ivory);
+    border: 1.5px solid var(--gold);
+    border-radius: 4px;
+    padding: 30px 26px 28px;
+    box-shadow: 0 20px 44px -22px rgba(60, 48, 24, .35), 0 3px 12px rgba(60, 48, 24, .06);
+  }
+
+  /* ---- header: tagline + oval avatar ---- */
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+  .head-text { flex: 1 1 auto; min-width: 0; padding-top: 6px; }
+  .tagline {
+    margin: 0;
+    font-size: clamp(21px, 6.2vw, 26px);
+    font-weight: 600;
+    line-height: 1.62;
+    letter-spacing: 0.005em;
+    color: var(--navy);
+    word-break: keep-all;
+  }
+  .accent { display: block; width: 54px; height: 3px; background: var(--gold); margin-top: 18px; }
+  .avatar-wrap {
+    flex: none;
+    width: clamp(96px, 28vw, 120px);
+    aspect-ratio: 295 / 366;
+    border-radius: 50%;
+    padding: 3px;
+    background: var(--ivory);
+    border: 1.5px solid var(--gold);
+    overflow: hidden;
+  }
+  .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+
+  /* ---- name & role ---- */
+  .name-row { display: flex; align-items: baseline; gap: 16px; margin-top: 26px; flex-wrap: wrap; }
+  .name { margin: 0; font-size: clamp(42px, 13vw, 54px); font-weight: 700; letter-spacing: 0.01em; line-height: 1.12; }
+  .name-en {
+    font-family: "Cormorant Garamond", "Maru Buri", Georgia, serif;
+    font-size: clamp(22px, 6.4vw, 27px); font-weight: 500; color: var(--gray); letter-spacing: 0.01em;
+  }
+  .role { margin: 10px 0 0; font-size: 18.5px; font-weight: 600; color: var(--blue); letter-spacing: 0.03em; }
+
+  .divider { height: 1px; background: var(--gold-soft); margin: 22px 0 18px; }
+
+  .contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .contact li { display: flex; align-items: baseline; gap: 14px; font-size: 17px; }
+  .contact .lab { flex: none; width: 24px; font-weight: 700; color: var(--gold); }
+  .contact a { color: var(--navy); text-decoration: none; font-weight: 400; letter-spacing: 0.01em; word-break: break-all; }
+  .contact a:active { color: var(--blue); }
+
+  /* ---- QR block ---- */
+  .qrwrap { margin-top: 28px; display: flex; flex-direction: column; align-items: center; }
+  .qrbox {
+    appearance: none; cursor: pointer; padding: 0; background: transparent;
+    width: clamp(196px, 56vw, 228px);
+    aspect-ratio: 1;
+    border: 1.5px solid var(--gold); border-radius: 24px;
+    display: grid; place-items: center;
+    transition: transform .15s ease;
+  }
+  .qrbox:active { transform: scale(.975); }
+  .qr-frame { width: 90%; height: 90%; border-radius: 16px; background: #0B4EA2; padding: 5%; display: grid; place-items: center; }
+  .qr-white { width: 100%; height: 100%; border-radius: 10px; background: #FFFFFF; padding: 6%; display: grid; place-items: center; }
+  .qr-white img { width: 100%; height: 100%; display: block; }
+  .scan {
+    margin: 18px 0 0; color: var(--navy);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 19px; font-weight: 600; letter-spacing: 0.32em; text-indent: 0.32em;
+  }
+
+  /* ---- action buttons ---- */
+  .actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .btn {
+    appearance: none; border: 1px solid var(--gold-soft); cursor: pointer; text-decoration: none;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 54px; padding: 10px 12px;
+    border-radius: 16px;
+    font-family: inherit; font-size: 15.5px; font-weight: 600; letter-spacing: 0.02em;
+    background: #FFFFFF; color: var(--navy);
+    box-shadow: 0 3px 10px rgba(60, 48, 24, .05);
+    transition: transform .12s ease, background .15s ease;
+  }
+  .btn:active { transform: scale(.98); background: var(--ivory-deep); }
+  .btn svg { width: 19px; height: 19px; flex: none; }
+  .btn.primary { background: var(--navy); border-color: var(--navy); color: var(--ivory); box-shadow: 0 8px 18px -8px rgba(28, 42, 58, .6); }
+  .btn.primary:active { background: #2A3B50; }
+  .btn.kakao { grid-column: 1 / -1; background: var(--kakao); border-color: var(--kakao); color: #191600; min-height: 56px; }
+  .btn.kakao:active { background: #F4DC00; }
+  .note { margin: 2px 4px 0; font-size: 12px; line-height: 1.5; color: var(--gray); text-align: center; }
+
+  /* ---- QR modal ---- */
+  .modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(28, 42, 58, .6); backdrop-filter: blur(4px); }
+  .modal.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 340px; background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 22px; padding: 24px 22px 20px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .35);
+  }
+  .sheet h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.01em; }
+  .sheet p { margin: 6px 0 16px; font-size: 13px; color: var(--slate); }
+  .sheet .bigqr { width: 232px; height: 232px; border-radius: 20px; border: 1.5px solid var(--gold); padding: 10px; display: grid; place-items: center; }
+  .sheet .bigqr .qr-frame { width: 100%; height: 100%; }
+  .sheet .url2 { margin: 14px 0 16px; font-size: 12.5px; color: var(--blue); font-weight: 600; word-break: break-all; }
+  .sheet .row { display: flex; gap: 10px; width: 100%; }
+  .sheet .row .btn { flex: 1; min-height: 48px; font-size: 14.5px; }
+
+  /* ---- toast ---- */
+  .toast {
+    position: fixed; left: 50%; bottom: max(26px, env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+    background: rgba(28, 42, 58, .94); color: var(--ivory); font-size: 13.5px; font-weight: 500;
+    padding: 11px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+    max-width: calc(100vw - 40px); text-align: center; z-index: 60; line-height: 1.45;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <article class="card" aria-label="손가희 온라인 명함">
+    <header class="head">
+      <div class="head-text">
+        <p class="tagline">안 되는 이유 대신,<br>되는 구조를 짭니다.</p>
+        <span class="accent" aria-hidden="true"></span>
+      </div>
+      <div class="avatar-wrap"><img src="avatar.png" alt="손가희 프로필 일러스트" width="295" height="366"></div>
+    </header>
+
+    <div class="name-row">
+      <h1 class="name">손가희</h1>
+      <span class="name-en">Son gahee</span>
+    </div>
+    <p class="role">공공조달 관리사</p>
+
+    <div class="divider" role="presentation"></div>
+
+    <ul class="contact">
+      <li><span class="lab">T.</span><a href="tel:010-4903-6148">010-4903-6148</a></li>
+      <li><span class="lab">E.</span><a href="mailto:dfurara2015@naver.com">dfurara2015@naver.com</a></li>
+    </ul>
+
+    <div class="qrwrap">
+      <button class="qrbox" id="qrOpen" type="button" aria-label="QR 코드 크게 보기">
+        <span class="qr-frame"><span class="qr-white"><img src="qr.svg" alt="온라인 명함으로 이동하는 QR 코드" width="164" height="164"></span></span>
+      </button>
+      <p class="scan">SCAN TO CONNECT</p>
+    </div>
+  </article>
+
+  <nav class="actions" aria-label="바로 연락하기">
+    <a class="btn primary" href="tel:010-4903-6148">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      전화 걸기
+    </a>
+    <a class="btn primary" href="sms:010-4903-6148">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      문자 보내기
+    </a>
+    <a class="btn" href="mailto:dfurara2015@naver.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      이메일
+    </a>
+    <button class="btn" id="saveContact" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      연락처 저장
+    </button>
+    <button class="btn" id="kakaoShare" type="button">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.83 5.26 4.6 6.75-.2.72-.72 2.62-.82 3.03-.13.5.19.49.4.36.17-.11 2.65-1.8 3.73-2.54.68.1 1.38.15 2.09.15 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
+      카톡 공유
+    </button>
+    <button class="btn" id="copyLink" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      링크 복사
+    </button>
+    <a class="btn kakao" id="kakaoChat" href="http://qr.kakao.com/talk/GUMEHr0bgzL3RxGc6VMSoR9gaJw-" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.83 5.26 4.6 6.75-.2.72-.72 2.62-.82 3.03-.13.5.19.49.4.36.17-.11 2.65-1.8 3.73-2.54.68.1 1.38.15 2.09.15 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
+      카카오톡 연결
+    </a>
+  </nav>
+  <p class="note">연락처를 저장하면 카카오톡 친구 찾기에도 나타나요.</p>
+</main>
+
+<!-- QR 확대 모달 -->
+<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="sheet">
+    <h2 id="qrTitle">손가희 · 공공조달 관리사</h2>
+    <p>카메라로 스캔하면 온라인 명함이 열려요</p>
+    <div class="bigqr"><span class="qr-frame"><span class="qr-white"><img src="qr.svg" alt="온라인 명함 QR 코드"></span></span></div>
+    <p class="url2">dfurara-alt.github.io/my-site/card/</p>
+    <div class="row">
+      <button class="btn" id="modalCopy" type="button">링크 복사</button>
+      <button class="btn primary" id="modalClose" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CARD_URL = "https://dfurara-alt.github.io/my-site/card/";
+  var PHONE = "010-4903-6148";
+  var NAME = "손가희";
+  var ROLE = "공공조달 관리사";
+  var TAGLINE = "안 되는 이유 대신, 되는 구조를 짭니다.";
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+  }
+
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? okMsg : "복사가 안 되었어요. 주소를 길게 눌러 복사해 주세요.");
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* 링크 복사 */
+  document.getElementById("copyLink").addEventListener("click", function () {
+    copyText(CARD_URL, "명함 링크를 복사했어요");
+  });
+  document.getElementById("modalCopy").addEventListener("click", function () {
+    copyText(CARD_URL, "명함 링크를 복사했어요");
+  });
+
+  /* 카톡 공유: 기기 공유 시트(카카오톡 포함) → 지원 안 하면 링크 복사 */
+  document.getElementById("kakaoShare").addEventListener("click", function () {
+    var shareData = {
+      title: NAME + " · " + ROLE,
+      text: TAGLINE,
+      url: CARD_URL
+    };
+    if (navigator.share) {
+      navigator.share(shareData).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyText(CARD_URL, "명함 링크를 복사했어요. 카카오톡에 붙여넣어 주세요");
+      });
+    } else {
+      copyText(CARD_URL, "명함 링크를 복사했어요. 카카오톡에 붙여넣어 주세요");
+    }
+  });
+
+  /* 연락처 저장 (.vcf, vCard 3.0 UTF-8) */
+  document.getElementById("saveContact").addEventListener("click", function () {
+    var lines = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N;CHARSET=UTF-8:" + NAME + ";;;;",
+      "FN;CHARSET=UTF-8:" + NAME,
+      "TITLE;CHARSET=UTF-8:" + ROLE,
+      "TEL;TYPE=CELL:+82-10-4903-6148",
+      "EMAIL;TYPE=INTERNET:dfurara2015@naver.com",
+      "NOTE;CHARSET=UTF-8:" + TAGLINE,
+      "URL:" + CARD_URL,
+      "END:VCARD"
+    ];
+    var vcard = lines.join("\r\n") + "\r\n";
+    var blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "son-gahee.vcf";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast("연락처 파일을 내려받았어요. 열어서 저장하면 카카오톡 친구 찾기에도 나타나요.");
+  });
+
+  /* QR 모달 */
+  var modal = document.getElementById("qrModal");
+  function openModal() { modal.classList.add("open"); }
+  function closeModal() { modal.classList.remove("open"); }
+  document.getElementById("qrOpen").addEventListener("click", openModal);
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+})();
+</script>
+</body>
+</html>
