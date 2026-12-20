@@ -98,26 +98,6 @@
   .contact a { color: var(--navy); text-decoration: none; font-weight: 400; letter-spacing: 0.01em; word-break: break-all; }
   .contact a:active { color: var(--blue); }
 
-  /* ---- QR block ---- */
-  .qrwrap { margin-top: 28px; display: flex; flex-direction: column; align-items: center; }
-  .qrbox {
-    appearance: none; cursor: pointer; padding: 0; background: transparent;
-    width: clamp(196px, 56vw, 228px);
-    aspect-ratio: 1;
-    border: 1.5px solid var(--gold); border-radius: 24px;
-    display: grid; place-items: center;
-    transition: transform .15s ease;
-  }
-  .qrbox:active { transform: scale(.975); }
-  .qr-frame { width: 90%; height: 90%; border-radius: 16px; background: #0B4EA2; padding: 5%; display: grid; place-items: center; }
-  .qr-white { width: 100%; height: 100%; border-radius: 10px; background: #FFFFFF; padding: 6%; display: grid; place-items: center; }
-  .qr-white img { width: 100%; height: 100%; display: block; }
-  .scan {
-    margin: 18px 0 0; color: var(--navy);
-    font-family: "Cormorant Garamond", Georgia, serif;
-    font-size: 19px; font-weight: 600; letter-spacing: 0.32em; text-indent: 0.32em;
-  }
-
   /* ---- action buttons ---- */
   .actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .btn {
@@ -137,22 +117,6 @@
   .btn.kakao { grid-column: 1 / -1; background: var(--kakao); border-color: var(--kakao); color: #191600; min-height: 56px; }
   .btn.kakao:active { background: #F4DC00; }
   .note { margin: 2px 4px 0; font-size: 12px; line-height: 1.5; color: var(--gray); text-align: center; }
-
-  /* ---- QR modal ---- */
-  .modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(28, 42, 58, .6); backdrop-filter: blur(4px); }
-  .modal.open { display: flex; }
-  .sheet {
-    width: 100%; max-width: 340px; background: var(--ivory); border: 1.5px solid var(--gold); border-radius: 22px; padding: 24px 22px 20px;
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-    box-shadow: 0 30px 60px rgba(0, 0, 0, .35);
-  }
-  .sheet h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.01em; }
-  .sheet p { margin: 6px 0 16px; font-size: 13px; color: var(--slate); }
-  .sheet .bigqr { width: 232px; height: 232px; border-radius: 20px; border: 1.5px solid var(--gold); padding: 10px; display: grid; place-items: center; }
-  .sheet .bigqr .qr-frame { width: 100%; height: 100%; }
-  .sheet .url2 { margin: 14px 0 16px; font-size: 12.5px; color: var(--blue); font-weight: 600; word-break: break-all; }
-  .sheet .row { display: flex; gap: 10px; width: 100%; }
-  .sheet .row .btn { flex: 1; min-height: 48px; font-size: 14.5px; }
 
   /* ---- toast ---- */
   .toast {
@@ -189,13 +153,6 @@
       <li><span class="lab">T.</span><a href="tel:010-4903-6148">010-4903-6148</a></li>
       <li><span class="lab">E.</span><a href="mailto:dfurara2015@naver.com">dfurara2015@naver.com</a></li>
     </ul>
-
-    <div class="qrwrap">
-      <button class="qrbox" id="qrOpen" type="button" aria-label="QR 코드 크게 보기">
-        <span class="qr-frame"><span class="qr-white"><img src="qr.svg" alt="온라인 명함으로 이동하는 QR 코드" width="164" height="164"></span></span>
-      </button>
-      <p class="scan">SCAN TO CONNECT</p>
-    </div>
   </article>
 
   <nav class="actions" aria-label="바로 연락하기">
@@ -230,20 +187,6 @@
   </nav>
   <p class="note">연락처를 저장하면 카카오톡 친구 찾기에도 나타나요.</p>
 </main>
-
-<!-- QR 확대 모달 -->
-<div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
-  <div class="sheet">
-    <h2 id="qrTitle">손가희 · 공공조달 관리사</h2>
-    <p>카메라로 스캔하면 온라인 명함이 열려요</p>
-    <div class="bigqr"><span class="qr-frame"><span class="qr-white"><img src="qr.svg" alt="온라인 명함 QR 코드"></span></span></div>
-    <p class="url2">gahee-card.vercel.app</p>
-    <div class="row">
-      <button class="btn" id="modalCopy" type="button">링크 복사</button>
-      <button class="btn primary" id="modalClose" type="button">닫기</button>
-    </div>
-  </div>
-</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -292,9 +235,6 @@
   document.getElementById("copyLink").addEventListener("click", function () {
     copyText(CARD_URL, "명함 링크를 복사했어요");
   });
-  document.getElementById("modalCopy").addEventListener("click", function () {
-    copyText(CARD_URL, "명함 링크를 복사했어요");
-  });
 
   /* 카톡 공유: 기기 공유 시트(카카오톡 포함) → 지원 안 하면 링크 복사 */
   document.getElementById("kakaoShare").addEventListener("click", function () {
@@ -339,15 +279,6 @@
     setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
     toast("연락처 파일을 내려받았어요. 열어서 저장하면 카카오톡 친구 찾기에도 나타나요.");
   });
-
-  /* QR 모달 */
-  var modal = document.getElementById("qrModal");
-  function openModal() { modal.classList.add("open"); }
-  function closeModal() { modal.classList.remove("open"); }
-  document.getElementById("qrOpen").addEventListener("click", openModal);
-  document.getElementById("modalClose").addEventListener("click", closeModal);
-  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 })();
 </script>
 </body>
